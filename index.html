@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Animação Romântica</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #F5E8DC;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+    }
+
+    .Love__You {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        color: #5C4033;
+        font-size: 28px;
+        position: relative;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .heart {
+        position: absolute;
+        bottom: -20px;
+        animation: subir 4s linear forwards;
+        opacity: 0.8;
+    }
+
+    @keyframes subir {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-120vh); opacity: 0; }
+    }
+</style>
+
+</head>
+<body>
+
+<div class="Love__You">
+    <h1 id="typing"></h1>
+</div>
+
+<script>
+const text = "Eu te amo de um jeito que nem a vida entende ❤️";
+let i = 0;
+
+function type() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type, 80);
+    }
+}
+type();
+
+function spawnHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+    heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(spawnHeart, 300);
+</script>
+
+</body>
+</html>

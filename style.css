@@ -1,0 +1,35 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: #F5E8DC;
+    overflow: hidden;
+    font-family: sans-serif;
+}
+
+/* container */
+.Love__You {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: #5C4033;
+    font-size: 26px;
+    position: relative;
+    text-align: center;
+    padding: 20px;
+}
+
+/* coração animado */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 25px;
+    animation: subir 4s linear forwards;
+    opacity: 0.8;
+}
+
+@keyframes subir {
+    0%   { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+}
